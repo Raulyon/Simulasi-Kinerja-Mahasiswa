@@ -103,7 +103,7 @@ function shell(meta) {
   <div class="min-h-screen">
     <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
 
-    <aside id="sidebar" class="glass-nav fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col overflow-y-auto transition-transform duration-300 lg:translate-x-0">
+    <aside id="sidebar" class="glass-nav fixed inset-y-0 left-0 z-50 flex w-72 max-w-[86vw] -translate-x-full flex-col overflow-y-auto transition-transform duration-300 lg:w-64 lg:translate-x-0 2xl:w-72">
       <div class="flex items-center gap-3 px-5 py-5">
         <span class="grid h-11 w-11 place-items-center rounded-xl bg-sky-500">
           <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6"><path d="M4 16l4-5 3.2 3L16 8l4 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="8" r="2.2" fill="#fbbf24" stroke="#fff" stroke-width="1.4"/></svg>
@@ -151,14 +151,14 @@ function shell(meta) {
       </div>
     </aside>
 
-    <div class="lg:pl-72">
+    <div class="min-w-0 lg:pl-64 2xl:pl-72">
       <header class="sticky top-0 z-30 border-b border-slate-100 bg-white no-print">
-        <div class="flex w-full items-center gap-3 px-4 py-3 sm:px-6 lg:px-8 lg:px-8">
+        <div class="flex w-full items-center gap-2 px-3 py-3 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6 lg:px-8">
           <button id="menuBtn" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 lg:hidden" aria-label="Buka menu">
             ${icon('menu', 'h-5 w-5')}
           </button>
 
-          <div class="hidden min-w-0 sm:block">
+          <div class="hidden shrink-0 sm:block">
             <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-500">SIMPRESI</p>
             <h1 class="truncate font-display text-lg font-bold leading-tight text-slate-900">${meta.title}</h1>
           </div>
@@ -185,7 +185,7 @@ function shell(meta) {
         </div>
       </header>
 
-      <main id="page" class="mx-auto w-full max-w-none px-4 pb-8 pt-7 sm:px-6 lg:px-8 lg:pb-10 lg:pt-10"></main>
+      <main id="page" class="@container mx-auto w-full min-w-0 max-w-none px-3 pb-8 pt-5 min-[400px]:px-4 sm:px-6 sm:pt-7 lg:px-8 lg:pb-10 lg:pt-10"></main>
     </div>
 
     <div id="modal-root"></div>

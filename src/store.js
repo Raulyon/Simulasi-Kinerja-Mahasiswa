@@ -52,10 +52,11 @@ function persistStudents() {
 
 const DEFAULT_PROFILE = {
   name: 'Dosen & Staf',
-  role: 'Akses Akademik • SI',
+  role: 'Akses Akademik · SI',
   email: 'dosen.si@univ.ac.id',
   phone: '',
   photo: '',
+  banner: '',
   alma: '',
   education: {},
 };

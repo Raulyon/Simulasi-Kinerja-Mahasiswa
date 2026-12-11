@@ -10,9 +10,9 @@ export function pagePrestasi(params) {
 
   page.innerHTML = `
   <div class="space-y-3.5">
-    <div class="card p-4 sm:p-5">
-      <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-        <div class="relative flex-1">
+    <div class="card p-4 @xl:p-5">
+      <div class="flex flex-col gap-2.5 @6xl:flex-row @6xl:items-center">
+        <div class="relative min-w-0 flex-1 @6xl:min-w-[16rem]">
           <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">${icon(
             'search',
             'h-4 w-4',
@@ -20,7 +20,7 @@ export function pagePrestasi(params) {
           <input id="achSearch" type="search" autocomplete="off" placeholder="Cari judul prestasi, mahasiswa, bidang, atau penyelenggara…"
             class="h-11 w-full rounded-xl bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-slate-100 focus:ring-2 focus:ring-indigo-100" />
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="grid grid-cols-2 gap-2 @2xl:flex @2xl:flex-wrap @2xl:items-center">
           <select id="achCategory" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
             <option value="">Semua Kategori</option>
             <option value="Akademik">Akademik</option>
@@ -82,16 +82,53 @@ export function pagePrestasi(params) {
       return;
     }
 
-    resultsEl.innerHTML = `<div class="card overflow-hidden animate-fade">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[900px] border-collapse text-sm">
+    // Tampilan kartu untuk layar kecil (tanpa geser kiri-kanan)
+    const cards = list
+      .map(
+        (a) => `<div class="rounded-xl bg-slate-50 p-4">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 shrink-0">${rankMedal(a.rank)}</span>
+            <div class="min-w-0 flex-1">
+              <button type="button" data-detail-ach="${a.id}" class="block w-full text-left text-sm font-semibold leading-snug text-slate-800">${escapeHtml(a.title)}</button>
+              <p class="mt-0.5 text-[11px] text-slate-400">${escapeHtml(a.field)} · ${escapeHtml(a.organizer)}</p>
+            </div>
+            <div class="flex shrink-0 items-center">
+              <button type="button" data-detail-ach="${a.id}" aria-label="Lihat detail prestasi" class="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-500 transition hover:bg-slate-200">${icon('eye', 'h-4 w-4')}</button>
+              ${
+                a.custom
+                  ? `<button type="button" data-delete-ach="${a.id}" aria-label="Hapus prestasi" class="ml-1 grid h-10 w-10 place-items-center rounded-xl bg-rose-50 text-rose-500 transition hover:bg-rose-100">${icon('close', 'h-4 w-4')}</button>`
+                  : ''
+              }
+            </div>
+          </div>
+          <a href="#/mahasiswa/${a.nim}" data-nav class="mt-3 flex items-center gap-2.5 rounded-xl bg-white p-2.5">
+            ${avatar({ name: a.studentName }, 'sm')}
+            <div class="min-w-0">
+              <p class="truncate text-sm font-medium text-slate-700">${escapeHtml(a.studentName)}</p>
+              <p class="text-[11px] text-slate-400">${a.nim}</p>
+            </div>
+          </a>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5">
+            ${categoryBadge(a.category)}
+            ${levelBadge(a.level)}
+            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">${escapeHtml(a.rank)}</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">${a.year}</span>
+          </div>
+        </div>`,
+      )
+      .join('');
+
+    resultsEl.innerHTML = `<div class="card @container overflow-hidden animate-fade">
+      <div class="grid gap-3 p-3 @xl:grid-cols-2 @3xl:hidden">${cards}</div>
+      <div class="hidden @3xl:block">
+        <table class="w-full border-collapse text-sm">
           <thead>
             <tr class="border-b border-slate-100 bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
               <th class="px-5 py-3 font-semibold">Prestasi</th>
               <th class="px-5 py-3 font-semibold">Mahasiswa</th>
-              <th class="px-4 py-3 font-semibold">Kategori</th>
+              <th class="hidden px-4 py-3 font-semibold @5xl:table-cell">Kategori</th>
               <th class="px-4 py-3 font-semibold">Tingkat</th>
-              <th class="px-4 py-3 font-semibold">Peringkat</th>
+              <th class="hidden px-4 py-3 font-semibold @5xl:table-cell">Peringkat</th>
               <th class="px-4 py-3 text-center font-semibold">Tahun</th>
               <th class="px-4 py-3"></th>
             </tr>
@@ -106,6 +143,10 @@ export function pagePrestasi(params) {
                       <div class="min-w-0">
                         <p class="font-semibold text-slate-800">${escapeHtml(a.title)}</p>
                         <p class="text-[11px] text-slate-400">${escapeHtml(a.field)} · ${escapeHtml(a.organizer)}</p>
+                        <div class="mt-1.5 flex flex-wrap gap-1.5 @5xl:hidden">
+                          ${categoryBadge(a.category)}
+                          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">${escapeHtml(a.rank)}</span>
+                        </div>
                       </div>
                     </div>
                   </td>
@@ -113,16 +154,16 @@ export function pagePrestasi(params) {
                     <a href="#/mahasiswa/${a.nim}" data-nav class="flex items-center gap-2.5">
                       ${avatar({ name: a.studentName }, 'sm')}
                       <div class="min-w-0">
-                        <p class="truncate text-sm font-medium text-slate-700 transition hover:text-indigo-600">${escapeHtml(
+                        <p class="text-sm font-medium text-slate-700 transition hover:text-indigo-600">${escapeHtml(
                           a.studentName,
                         )}</p>
                         <p class="text-[11px] text-slate-400">${a.nim}</p>
                       </div>
                     </a>
                   </td>
-                  <td class="px-4 py-3">${categoryBadge(a.category)}</td>
+                  <td class="hidden px-4 py-3 @5xl:table-cell">${categoryBadge(a.category)}</td>
                   <td class="px-4 py-3">${levelBadge(a.level)}</td>
-                  <td class="px-4 py-3">
+                  <td class="hidden px-4 py-3 @5xl:table-cell">
                     <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">${escapeHtml(
                       a.rank,
                     )}</span>

@@ -51,7 +51,7 @@ function trendLineChart(years, series) {
   const xLabels = years
     .map(
       (year, i) =>
-        `<text x="${xAt(i)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#64748b">TA ${academicLabel(
+        `<text x="${xAt(i)}" y="${height - 10}" text-anchor="${n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle'}" font-size="10" fill="#64748b">TA ${academicLabel(
           year,
         )}</text>`,
     )
@@ -96,7 +96,7 @@ export function pageDashboard() {
   const levelBars = stats.byLevel
     .map(
       (row) => `<div class="group flex items-center gap-3" data-tip="${row.level}: ${row.count} prestasi">
-        <span class="w-28 shrink-0 text-sm font-medium text-slate-600">${row.level}</span>
+        <span class="w-24 shrink-0 text-sm font-medium text-slate-600 @md:w-28">${row.level}</span>
         <div class="h-3.5 flex-1 overflow-hidden rounded-full bg-sky-50">
           <div class="h-3.5 rounded-full transition-all duration-200 group-hover:brightness-90" style="width:${Math.max(
             row.count ? 8 : 0,
@@ -121,13 +121,13 @@ export function pageDashboard() {
 
   page.innerHTML = `
   <div class="space-y-4 stagger">
-    <section class="relative overflow-hidden rounded-3xl bg-sky-500 p-5 sm:p-7" style="animation:none">
-      <div class="relative grid items-center gap-6 lg:grid-cols-[1.6fr_1fr]">
+    <section class="relative overflow-hidden rounded-3xl bg-sky-500 p-5 @xl:p-7" style="animation:none">
+      <div class="relative grid items-center gap-6 @3xl:grid-cols-[1.6fr_1fr]">
         <div>
           <span class="inline-flex items-center gap-1.5 rounded-full px-0 py-1 text-[11px] font-semibold text-white">
             ${icon('sparkles', 'h-3.5 w-3.5')} Prodi Sistem Informasi
           </span>
-          <h2 class="mt-3 max-w-xl font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+          <h2 class="mt-3 max-w-xl font-display text-2xl font-extrabold leading-tight text-white @xl:text-3xl">
             Pantau kinerja &amp; prestasi mahasiswa dalam satu tempat.
           </h2>
           <p class="mt-2 max-w-lg text-sm leading-relaxed text-indigo-100/90">
@@ -142,7 +142,7 @@ export function pageDashboard() {
             </button>
           </div>
         </div>
-        <div class="hidden lg:block">
+        <div class="hidden @3xl:block">
           <div class="rounded-2xl p-5">
             <div class="flex items-center justify-between">
               <p class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Mahasiswa Berprestasi</p>
@@ -160,12 +160,12 @@ export function pageDashboard() {
       </div>
     </section>
 
-    <section class="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
+    <section class="grid grid-cols-2 gap-3 @xl:gap-3.5 @3xl:grid-cols-4">
       ${kpis
         .map(
-          (k) => `<div class="card p-4 sm:p-5">
+          (k) => `<div class="card p-4 @xl:p-5">
             <span class="grid h-10 w-10 place-items-center rounded-xl ${k.tone}">${icon(k.icon, 'h-5 w-5')}</span>
-            <p class="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">${k.value}</p>
+            <p class="mt-3 font-display text-2xl font-extrabold text-slate-900 @xl:text-3xl">${k.value}</p>
             <p class="text-xs font-semibold text-slate-500">${k.label}</p>
             <p class="mt-0.5 text-[11px] text-slate-400">${k.sub}</p>
           </div>`,
@@ -173,8 +173,8 @@ export function pageDashboard() {
         .join('')}
     </section>
 
-    <section class="grid gap-3.5 lg:grid-cols-3">
-      <div class="card flex flex-col p-5 lg:col-span-2">
+    <section class="grid gap-3.5 @3xl:grid-cols-3">
+      <div class="card @container flex flex-col p-5 @3xl:col-span-2">
         ${sectionTitle('Sebaran Prestasi per Tingkat', 'Distribusi capaian mahasiswa berdasarkan level kompetisi')}
         <div class="mt-4 flex flex-1 flex-col justify-between gap-4">${levelBars}</div>
       </div>
@@ -209,7 +209,7 @@ export function pageDashboard() {
       </div>
     </section>
 
-    <section class="grid gap-3.5 lg:grid-cols-2">
+    <section class="grid gap-3.5 @3xl:grid-cols-2">
       <div class="card flex flex-col p-5">
         ${sectionTitle('Prestasi per Tahun Akademik', 'Jumlah prestasi per tingkat pada setiap tahun akademik')}
         <div class="mt-3 flex flex-1 flex-col">
@@ -224,10 +224,10 @@ export function pageDashboard() {
             ${perAcadYear
               .map(
                 (row) => `<div class="flex min-w-0 flex-1 flex-col items-center gap-2">
-                  <div class="flex w-full flex-1 items-stretch justify-center gap-1 sm:gap-2">
+                  <div class="flex w-full flex-1 items-stretch justify-center gap-0.5 @md:gap-1.5">
                     ${row.counts
                       .map(
-                        (count, i) => `<div class="flex w-3 flex-col items-center sm:w-5">
+                        (count, i) => `<div class="flex min-w-0 max-w-5 flex-1 flex-col items-center">
                           <div style="flex:${maxPerYear + 0.6 - count} 1 0%"></div>
                           <span class="mb-1 text-[9px] font-bold ${count ? 'text-slate-500' : 'text-slate-300'}">${count}</span>
                           <div class="w-full rounded-t transition-all duration-200" data-tip="TA ${academicLabel(row.year)} · ${TREND_LEVELS[i]}: ${count}" style="flex:${count} 1 0%;min-height:${
@@ -248,13 +248,13 @@ export function pageDashboard() {
         </div>
       </div>
 
-      <div class="card flex flex-col p-5">
+      <div class="card @container flex flex-col p-5">
         ${sectionTitle('Tren Prestasi 3 Tahun Akademik', 'Perkembangan capaian berdasarkan tingkat')}
         <div class="mt-3 flex flex-1 items-center">${trendLineChart(trendYears, trendSeries)}</div>
-        <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+        <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 @md:grid-cols-4">
           ${trendSeries
             .map(
-              (s) => `<div class="flex items-center justify-between gap-2 sm:flex-col sm:items-start">
+              (s) => `<div class="flex items-center justify-between gap-2 @md:flex-col @md:items-start">
                 <span class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
                   <span class="h-2 w-2 rounded-full" style="background:${s.color}"></span>${s.level}
                 </span>
@@ -266,8 +266,8 @@ export function pageDashboard() {
       </div>
     </section>
 
-    <section class="grid gap-3.5 lg:grid-cols-3">
-      <div class="card flex flex-col overflow-hidden lg:col-span-2">
+    <section class="grid gap-3.5 @3xl:grid-cols-3">
+      <div class="card flex flex-col overflow-hidden @3xl:col-span-2">
         <div class="p-5 pb-3">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -283,7 +283,7 @@ export function pageDashboard() {
             </div>
           </div>
         </div>
-        <div id="dashPrestasiByAngkatan" class="flex flex-1 flex-col divide-y divide-slate-100"></div>
+        <div id="dashPrestasiByAngkatan" class="@container flex flex-1 flex-col divide-y divide-slate-100"></div>
       </div>
 
       <div class="card flex flex-col p-5">
@@ -323,19 +323,19 @@ export function pageDashboard() {
     }
     container.innerHTML = list
       .map(
-        (s) => `<a href="#/mahasiswa/${s.nim}" data-nav class="flex items-center gap-3 px-5 py-3 transition hover:bg-sky-50/60">
-          <span class="w-10 shrink-0 text-center text-xs font-extrabold text-sky-700">${s.angkatan}</span>
+        (s) => `<a href="#/mahasiswa/${s.nim}" data-nav class="flex items-center gap-3 px-4 py-3 transition hover:bg-sky-50/60 @lg:px-5">
+          <span class="hidden w-10 shrink-0 text-center text-xs font-extrabold text-sky-700 @lg:block">${s.angkatan}</span>
           ${avatar(s, 'sm')}
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-semibold text-slate-800">${escapeHtml(s.name)}</span>
             <span class="block text-[11px] text-slate-400">${s.nim} • Angkatan ${s.angkatan}</span>
           </span>
-          <span class="hidden w-14 shrink-0 text-center sm:block">
+          <span class="hidden w-14 shrink-0 text-center @md:block">
             <span class="block text-[11px] text-slate-400">IPK</span>
             <span class="block text-sm font-bold text-slate-700">${s.ipk.toFixed(2)}</span>
           </span>
-          <span class="hidden w-32 shrink-0 justify-center sm:flex">${levelBadge(s.metrics.topLevel)}</span>
-          <span class="w-16 shrink-0 text-center">
+          <span class="hidden shrink-0 justify-center @xl:flex">${levelBadge(s.metrics.topLevel)}</span>
+          <span class="w-14 shrink-0 text-center">
             <span class="block font-display text-lg font-extrabold text-slate-900">${s.metrics.totalAchievements}</span>
             <span class="block text-[11px] text-slate-400">prestasi</span>
           </span>

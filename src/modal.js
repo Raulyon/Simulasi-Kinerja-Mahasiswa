@@ -36,7 +36,7 @@ export function openAddModal(presetStudentId = '') {
 
   modalRoot.innerHTML = `
   <div id="modalOverlay" class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-    <div class="w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
+    <div class="w-full max-w-lg max-h-[calc(92dvh/var(--ui-zoom,1))] overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
       <div class="flex items-start justify-between border-b border-slate-100 px-5 py-4">
         <div>
           <h2 class="font-display text-lg font-bold text-slate-900">Tambah Prestasi Mahasiswa</h2>
@@ -69,7 +69,7 @@ export function openAddModal(presetStudentId = '') {
             class="h-11 w-full rounded-xl bg-slate-100 px-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" />
         </label>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
           <label class="block">
             <span class="mb-1 block text-xs font-semibold text-slate-600">Kategori</span>
             <select name="category" class="h-11 w-full rounded-xl bg-slate-100 px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
@@ -108,7 +108,7 @@ export function openAddModal(presetStudentId = '') {
 
         <div id="pubFields" class="hidden space-y-3 rounded-xl bg-indigo-50/40 p-3">
           <p class="text-xs font-semibold text-indigo-700">Detail Publikasi</p>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-slate-600">Indeksasi</span>
               <select name="index" class="h-11 w-full rounded-xl bg-slate-100 px-3 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
@@ -247,7 +247,7 @@ export function openAchievementDetailModal(id) {
 
   modalRoot.innerHTML = `
   <div id="modalOverlay" class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-    <div class="w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
+    <div class="w-full max-w-2xl max-h-[calc(92dvh/var(--ui-zoom,1))] overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
       <div class="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur">
         <div class="flex items-start gap-3">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-50">${rankMedal(a.rank)}</span>
@@ -382,7 +382,7 @@ export function openAddStudentModal() {
 
   modalRoot.innerHTML = `
   <div id="modalOverlay" class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-    <div class="w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
+    <div class="w-full max-w-lg max-h-[calc(92dvh/var(--ui-zoom,1))] overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
       <div class="flex items-start justify-between border-b border-slate-100 px-5 py-4">
         <div>
           <h2 class="font-display text-lg font-bold text-slate-900">Tambah Mahasiswa</h2>
@@ -399,7 +399,7 @@ export function openAddStudentModal() {
           <input name="name" required maxlength="80" placeholder="Nama mahasiswa"
             class="h-11 w-full rounded-xl bg-slate-100 px-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" />
         </label>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
           <label class="block">
             <span class="mb-1 block text-xs font-semibold text-slate-600">NIM</span>
             <input name="nim" required maxlength="20" placeholder="Contoh: 2405120419"
@@ -507,7 +507,7 @@ export function openProfileModal() {
 
   modalRoot.innerHTML = `
   <div id="modalOverlay" class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-    <div class="w-full max-w-xl overflow-y-auto rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
+    <div class="w-full max-w-xl max-h-[calc(92dvh/var(--ui-zoom,1))] overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white sm:max-h-[calc(90vh/var(--ui-zoom,1))] sm:rounded-2xl" style="animation: pop .25s ease both">
       <div class="flex items-start justify-between border-b border-slate-100 px-5 py-4">
         <div>
           <h2 class="font-display text-lg font-bold text-slate-900">Edit Profil</h2>
@@ -519,6 +519,21 @@ export function openProfileModal() {
       </div>
 
       <form id="profileForm" class="space-y-3.5 px-5 py-4">
+        <div class="rounded-xl bg-slate-50 p-3">
+          <p class="text-xs font-semibold text-slate-600">Banner Profil</p>
+          <p class="mt-0.5 text-[11px] text-slate-400">Format JPG/PNG, maks. 2MB. Disarankan gambar lanskap lebar, sekitar 1500×300 px, agar tidak terpotong.</p>
+          <div id="profileBannerPreview" class="mt-3 h-24 overflow-hidden rounded-lg bg-sky-500">
+            ${p.banner ? `<img src="${escapeHtml(p.banner)}" alt="Banner profil" class="h-full w-full object-cover" />` : ''}
+          </div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100">
+              <input id="profileBannerInput" type="file" accept="image/*" class="hidden" />
+              Ganti Banner
+            </label>
+            <button type="button" id="removeBannerBtn" class="rounded-lg px-2 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Hapus Banner</button>
+          </div>
+        </div>
+
         <div class="flex items-center gap-4">
           <span id="profilePhotoPreview" class="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-sky-500 text-lg font-bold text-white ring-2 ring-sky-100">
             ${p.photo ? `<img src="${escapeHtml(p.photo)}" alt="Foto profil" class="h-full w-full object-cover" />` : escapeHtml((p.name || 'D S').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase() || 'DS')}
@@ -569,8 +584,8 @@ export function openProfileModal() {
           <div class="mt-2.5 space-y-2">
             ${EDUCATION_LEVELS.map((lv) => {
               const row = (p.education || {})[lv.key] || {};
-              return `<div class="grid grid-cols-[5.5rem_1fr_5rem] items-center gap-2">
-                <span class="text-xs font-semibold text-slate-600">${lv.label}</span>
+              return `<div class="grid grid-cols-[1fr_5rem] items-center gap-2 min-[480px]:grid-cols-[5.5rem_1fr_5rem]">
+                <span class="col-span-2 text-xs font-semibold text-slate-600 min-[480px]:col-span-1">${lv.label}</span>
                 <input name="edu_${lv.key}_school" maxlength="80" placeholder="Nama sekolah / universitas" value="${escapeHtml(row.school || '')}"
                   class="h-10 w-full rounded-lg bg-slate-100 px-3 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-indigo-100" />
                 <input name="edu_${lv.key}_year" inputmode="numeric" maxlength="4" placeholder="Lulus" value="${escapeHtml(row.year || '')}"
@@ -601,7 +616,9 @@ export function openProfileModal() {
   });
 
   let photoData = p.photo || '';
+  let bannerData = p.banner || '';
   const preview = document.getElementById('profilePhotoPreview');
+  const bannerPreview = document.getElementById('profileBannerPreview');
   const errorEl = document.getElementById('profileError');
   const renderPreview = (nameVal) => {
     const initials = (nameVal || 'D S').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase() || 'DS';
@@ -609,6 +626,36 @@ export function openProfileModal() {
       ? `<img src="${photoData}" alt="Foto profil" class="h-full w-full object-cover" />`
       : initials;
   };
+  const renderBannerPreview = () => {
+    bannerPreview.innerHTML = bannerData
+      ? `<img src="${bannerData}" alt="Banner profil" class="h-full w-full object-cover" />`
+      : '';
+  };
+
+  document.getElementById('profileBannerInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      errorEl.textContent = 'Ukuran banner maksimal 2MB.';
+      errorEl.classList.remove('hidden');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      bannerData = String(reader.result || '');
+      errorEl.classList.add('hidden');
+      renderBannerPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('removeBannerBtn').addEventListener('click', () => {
+    bannerData = '';
+    const input = document.getElementById('profileBannerInput');
+    if (input) input.value = '';
+    renderBannerPreview();
+  });
 
   document.getElementById('profilePhotoInput').addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -644,10 +691,11 @@ export function openProfileModal() {
     const data = Object.fromEntries(new FormData(e.target).entries());
     updateProfile({
       name: data.name.trim() || 'Dosen & Staf',
-      role: data.role.trim() || 'Akses Akademik • SI',
+      role: data.role.trim() || 'Akses Akademik · SI',
       email: data.email.trim(),
       phone: data.phone.trim(),
       photo: photoData,
+      banner: bannerData,
       alma: (data.alma || '').trim(),
       education: Object.fromEntries(
         EDUCATION_LEVELS.map((lv) => [
@@ -672,7 +720,7 @@ export function openLoginModal() {
 
   modalRoot.innerHTML = `
   <div id="modalOverlay" class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-    <div class="w-full max-w-md overflow-y-auto rounded-t-2xl bg-white sm:rounded-2xl" style="animation: pop .25s ease both">
+    <div class="w-full max-w-md max-h-[calc(92dvh/var(--ui-zoom,1))] overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white sm:rounded-2xl" style="animation: pop .25s ease both">
       <div class="flex items-start justify-between border-b border-slate-100 px-5 py-4">
         <div>
           <h2 class="font-display text-lg font-bold text-slate-900">Masuk</h2>

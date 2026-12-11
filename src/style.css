@@ -321,15 +321,26 @@
   min-height: calc(100vh / var(--ui-zoom, 1));
 }
 
-/* ===== Responsif (Android / layar kecil) ===== */
+/* ===== Responsif (HP / tablet / PC) =====
+   Area konten (#page) adalah container, sehingga kelas @xl:, @3xl:, dst. di halaman
+   mengikuti lebar area konten yang sebenarnya (sudah dikurangi sidebar & zoom),
+   bukan lebar layar. Tujuannya: tidak ada geser kiri-kanan di dalam kartu. */
 html, body { max-width: 100%; overflow-x: clip; }
+
+/* Teks panjang (email, judul prestasi, nama) turun baris, bukan melebar. */
+#page, #modal-root { overflow-wrap: break-word; }
 #page .grid > *, #page .card { min-width: 0; }
-#page svg { max-width: 100%; }
+#page svg, #page img, #page canvas, #page video { max-width: 100%; }
+#page img { height: auto; }
+#page table { max-width: 100%; }
+#page td, #page th { overflow-wrap: break-word; }
+
+/* Isi modal juga tidak boleh melebihi lebar layar. */
+#modal-root .grid > * { min-width: 0; }
+#modal-root input, #modal-root select, #modal-root textarea { max-width: 100%; min-width: 0; }
+
 @media (max-width: 639px) {
   #toast-root { left: 1rem; right: 1rem; bottom: 1rem; align-items: stretch; }
-  #sidebar { max-width: 86vw; }
   /* target sentuh minimal 40px untuk kontrol utama */
   #page button, #page select, #page input:not([type="checkbox"]):not([type="radio"]) { min-height: 2.5rem; }
-  /* tabel bisa digeser horizontal dengan nyaman */
-  #page .overflow-x-auto { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 }

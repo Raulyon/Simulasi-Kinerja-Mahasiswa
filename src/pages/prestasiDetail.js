@@ -67,13 +67,13 @@ export function pagePrestasiDetail(id) {
       </div>
     </div>
 
-    <section class="overflow-hidden rounded-2xl bg-white">
+    <section class="@container overflow-hidden rounded-2xl bg-white">
       <div class="h-24 bg-sky-500"></div>
-      <div class="px-5 pb-6 sm:px-6">
-        <div class="-mt-12 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+      <div class="px-5 pb-6 @xl:px-6">
+        <div class="-mt-12 flex flex-col gap-4 @xl:flex-row @xl:items-start @xl:justify-between">
+          <div class="flex flex-col gap-4 @xl:flex-row @xl:items-start @xl:gap-5">
             <span class="grid h-24 w-24 shrink-0 place-items-center rounded-2xl font-display text-3xl font-extrabold ring-4 ring-white ${medalTone}">${medalLabel}</span>
-            <div class="min-w-0 sm:mt-14">
+            <div class="min-w-0 @xl:mt-14">
               <div class="flex flex-wrap items-center gap-1.5">
                 ${categoryBadge(a.category)}
                 ${levelBadge(a.level)}
@@ -91,7 +91,7 @@ export function pagePrestasiDetail(id) {
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
+        <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 @3xl:grid-cols-4">
           <div class="rounded-xl p-3 bg-slate-50">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tingkat</p>
             <p class="mt-0.5 font-display text-lg font-extrabold text-slate-900">${escapeHtml(a.level)}</p>
@@ -112,8 +112,8 @@ export function pagePrestasiDetail(id) {
       </div>
     </section>
 
-    <div class="grid gap-4 lg:grid-cols-3">
-      <div class="space-y-4 lg:col-span-2">
+    <div class="grid gap-4 @3xl:grid-cols-3">
+      <div class="space-y-4 @3xl:col-span-2">
         <section class="card p-5">
           ${sectionTitle('Deskripsi Prestasi', 'Latar belakang dan gambaran kegiatan')}
           <div class="mt-3 flex gap-3">
@@ -138,7 +138,7 @@ export function pagePrestasiDetail(id) {
 
         ${
           pub
-            ? `<section class="card p-5">
+            ? `<section class="card @container p-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-display text-base font-bold text-slate-900">Publikasi & Indeksasi</h2>
@@ -148,7 +148,7 @@ export function pagePrestasiDetail(id) {
           </div>
           ${
             pubRows.length
-              ? `<dl class="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+              ? `<dl class="mt-4 grid gap-x-4 gap-y-3 @md:grid-cols-2">
                 ${pubRows
                   .map(
                     ([label, value]) => `<div class="rounded-xl bg-slate-50/60 p-3">
@@ -213,7 +213,7 @@ export function pagePrestasiDetail(id) {
               .map(
                 ([label, value]) => `<div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-2.5 last:border-0 last:pb-0">
                   <dt class="text-xs text-slate-400">${escapeHtml(String(label))}</dt>
-                  <dd class="text-right text-sm font-semibold text-slate-700">${escapeHtml(String(value))}</dd>
+                  <dd class="min-w-0 break-words text-right text-sm font-semibold text-slate-700">${escapeHtml(String(value))}</dd>
                 </div>`,
               )
               .join('')}

@@ -62,11 +62,11 @@ export function avatar(person, size = 'md') {
 const LEVEL_BADGE_STYLE = 'bg-[#1e3a8a] text-white';
 
 export function levelBadge(level) {
-  return `<span class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-center text-[11px] font-semibold leading-4 ${LEVEL_BADGE_STYLE}" style="width:7.5rem">${escapeHtml(level)}</span>`;
+  return `<span class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-center text-[11px] font-semibold leading-4 ${LEVEL_BADGE_STYLE}" style="width:7.5rem;max-width:100%">${escapeHtml(level)}</span>`;
 }
 
 export function categoryBadge(category) {
-  return `<span class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-center text-[11px] font-semibold leading-4 ${LEVEL_BADGE_STYLE}" style="width:7.5rem">${escapeHtml(category)}</span>`;
+  return `<span class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-center text-[11px] font-semibold leading-4 ${LEVEL_BADGE_STYLE}" style="width:7.5rem;max-width:100%">${escapeHtml(category)}</span>`;
 }
 
 const PUBLICATION_INDEX_STYLES = {
@@ -217,7 +217,7 @@ export function sparkline(points, width = 320, height = 96, color = COLORS.indig
     .join('');
   return `
     <div class="relative h-full w-full">
-      <svg viewBox="0 0 ${width} ${height}" class="h-full w-full" preserveAspectRatio="none">
+      <svg viewBox="0 0 ${width} ${height}" class="h-full w-full overflow-visible" preserveAspectRatio="none">
         ${grid}
         <path d="${area}" fill="${color}" fill-opacity="0.10" />
         <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />

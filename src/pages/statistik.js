@@ -29,7 +29,7 @@ export function pageStatistik() {
       </div>
     </div>
 
-    <section class="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
+    <section class="grid grid-cols-2 gap-3 @xl:gap-3.5 @3xl:grid-cols-4">
       ${[
         { label: 'Total Prestasi', value: stats.totalAchievements, sub: `${stats.nationalPlus} nasional+` },
         { label: 'Mahasiswa Berprestasi', value: stats.outstanding, sub: `dari ${stats.totalStudents} mahasiswa` },
@@ -37,8 +37,8 @@ export function pageStatistik() {
         { label: 'Bidang Prestasi', value: stats.byField.length, sub: 'bidang berbeda' },
       ]
         .map(
-          (k) => `<div class="card p-4 sm:p-5">
-            <p class="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">${k.value}</p>
+          (k) => `<div class="card p-4 @xl:p-5">
+            <p class="font-display text-2xl font-extrabold text-slate-900 @xl:text-3xl">${k.value}</p>
             <p class="text-xs font-semibold text-slate-500">${k.label}</p>
             <p class="mt-0.5 text-[11px] text-slate-400">${k.sub}</p>
           </div>`,
@@ -46,7 +46,7 @@ export function pageStatistik() {
         .join('')}
     </section>
 
-    <section class="grid gap-3.5 lg:grid-cols-3">
+    <section class="grid gap-3.5 @3xl:grid-cols-3">
       <div class="card p-5">
         ${sectionTitle('Prestasi per Tingkat', 'Distribusi level kompetisi')}
         <div class="mt-3 flex flex-col items-center gap-4">
@@ -117,14 +117,14 @@ export function pageStatistik() {
       </div>
     </section>
 
-    <section class="grid gap-3.5 lg:grid-cols-2">
+    <section class="grid gap-3.5 @3xl:grid-cols-2">
       <div class="card p-5">
         ${sectionTitle('Prestasi per Angkatan', 'Jumlah prestasi & rata-rata IPK')}
         <div class="mt-4 space-y-4">
           ${stats.byAngkatan
             .map(
               (a) => `<div>
-                <div class="flex items-center justify-between text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs">
                   <span class="font-semibold text-slate-700">Angkatan ${a.angkatan} <span class="font-normal text-slate-400">· ${a.students} mhs</span></span>
                   <span class="font-bold text-slate-800">${a.count} prestasi · IPK ${a.ipk.toFixed(2)}</span>
                 </div>
@@ -161,17 +161,44 @@ export function pageStatistik() {
       </div>
     </section>
 
-    <section class="card overflow-hidden">
+    <section class="card @container overflow-hidden">
       <div class="p-5 pb-3">${sectionTitle('Peringkat Kinerja Mahasiswa', '10 mahasiswa dengan skor kinerja tertinggi')}</div>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[720px] text-sm">
+      <div class="grid gap-3 border-t border-slate-100 p-3 @xl:grid-cols-2 @2xl:hidden">
+        ${students
+          .slice(0, 10)
+          .map(
+            (s, i) => `<div class="cursor-pointer rounded-xl bg-slate-50 p-4 transition hover:bg-sky-50 active:bg-sky-50" data-href="#/mahasiswa/${s.nim}">
+              <div class="flex items-center gap-3">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${i === 0 ? 'bg-amber-100 text-amber-700' : i === 1 ? 'bg-slate-200 text-slate-600' : i === 2 ? 'bg-orange-100 text-orange-700' : 'bg-slate-100 text-slate-500'}">${i + 1}</span>
+                ${avatar(s, 'sm')}
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-slate-800">${escapeHtml(s.name)}</p>
+                  <p class="text-[11px] text-slate-400">${s.nim} · ${s.angkatan}</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <p class="font-display text-xl font-extrabold leading-none text-slate-900">${s.metrics.overallScore}</p>
+                  <p class="mt-1 text-[10px] uppercase tracking-wider text-slate-400">Skor</p>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+                <div class="rounded-lg bg-white px-1 py-2"><p class="text-sm font-bold text-slate-800">${s.ipk.toFixed(2)}</p><p class="text-[10px] text-slate-400">IPK</p></div>
+                <div class="rounded-lg bg-white px-1 py-2"><p class="text-sm font-bold text-slate-800">${s.metrics.academicScore}</p><p class="text-[10px] text-slate-400">Akademik</p></div>
+                <div class="rounded-lg bg-white px-1 py-2"><p class="text-sm font-bold text-slate-800">${s.metrics.nonAcademicScore}</p><p class="text-[10px] text-slate-400">Non-Akad.</p></div>
+                <div class="rounded-lg bg-white px-1 py-2"><p class="text-sm font-bold text-slate-800">${s.metrics.totalAchievements}</p><p class="text-[10px] text-slate-400">Prestasi</p></div>
+              </div>
+            </div>`,
+          )
+          .join('')}
+      </div>
+      <div class="hidden @2xl:block">
+        <table class="w-full text-sm">
           <thead>
             <tr class="border-y border-slate-100 bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
               <th class="px-5 py-2.5 font-semibold">#</th>
               <th class="px-5 py-2.5 font-semibold">Mahasiswa</th>
               <th class="px-4 py-2.5 text-center font-semibold">IPK</th>
-              <th class="px-4 py-2.5 text-center font-semibold">Akademik</th>
-              <th class="px-4 py-2.5 text-center font-semibold">Non-Akademik</th>
+              <th class="hidden px-4 py-2.5 text-center font-semibold @4xl:table-cell">Akademik</th>
+              <th class="hidden px-4 py-2.5 text-center font-semibold @4xl:table-cell">Non-Akademik</th>
               <th class="px-4 py-2.5 text-center font-semibold">Skor Kinerja</th>
               <th class="px-5 py-2.5 text-center font-semibold">Prestasi</th>
             </tr>
@@ -188,14 +215,14 @@ export function pageStatistik() {
                     <div class="flex items-center gap-2.5">
                       ${avatar(s, 'sm')}
                       <div class="min-w-0">
-                        <p class="truncate font-semibold text-slate-800">${escapeHtml(s.name)}</p>
+                        <p class="font-semibold text-slate-800">${escapeHtml(s.name)}</p>
                         <p class="text-[11px] text-slate-400">${s.nim} · ${s.angkatan}</p>
                       </div>
                     </div>
                   </td>
                   <td class="px-4 py-2.5 text-center font-semibold text-slate-700">${s.ipk.toFixed(2)}</td>
-                  <td class="px-4 py-2.5 text-center text-indigo-600">${s.metrics.academicScore}</td>
-                  <td class="px-4 py-2.5 text-center text-rose-500">${s.metrics.nonAcademicScore}</td>
+                  <td class="hidden px-4 py-2.5 text-center text-indigo-600 @4xl:table-cell">${s.metrics.academicScore}</td>
+                  <td class="hidden px-4 py-2.5 text-center text-rose-500 @4xl:table-cell">${s.metrics.nonAcademicScore}</td>
                   <td class="px-4 py-2.5 text-center">
                     <span class="font-display font-extrabold text-slate-900">${s.metrics.overallScore}</span>
                   </td>
@@ -211,7 +238,7 @@ export function pageStatistik() {
     </section>
   </div>`;
 
-  page.querySelectorAll('tr[data-href]').forEach((tr) => {
+  page.querySelectorAll('[data-href]').forEach((tr) => {
     tr.addEventListener('click', () => {
       location.hash = tr.dataset.href;
     });
