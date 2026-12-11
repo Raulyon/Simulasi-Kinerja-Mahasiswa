@@ -6,7 +6,7 @@ export function pageLogin() {
   if (!page) return;
   page.innerHTML = `
   <div class="relative min-h-screen bg-page px-4 py-10">
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat opacity-10" style="background-image:url('/login-bg.svg')"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat opacity-10" style="background-image:url('${import.meta.env.BASE_URL}login-bg.svg')"></div>
     <div class="relative mx-auto flex min-h-[calc(100vh/var(--ui-zoom,1)-5rem)] w-full max-w-[76rem] items-center justify-center">
       <div class="grid w-full overflow-hidden rounded-[2rem] bg-white shadow-xl lg:min-h-[640px] lg:grid-cols-2">
         <div class="relative hidden bg-sky-500 p-10 text-white lg:flex lg:flex-col lg:justify-between lg:p-14">
