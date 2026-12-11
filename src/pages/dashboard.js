@@ -223,11 +223,11 @@ export function pageDashboard() {
           <div class="flex min-h-[11rem] flex-1 items-stretch justify-between gap-2">
             ${perAcadYear
               .map(
-                (row) => `<div class="flex flex-1 flex-col items-center gap-2">
-                  <div class="flex w-full flex-1 items-stretch justify-center gap-2">
+                (row) => `<div class="flex min-w-0 flex-1 flex-col items-center gap-2">
+                  <div class="flex w-full flex-1 items-stretch justify-center gap-1 sm:gap-2">
                     ${row.counts
                       .map(
-                        (count, i) => `<div class="flex w-4 flex-col items-center sm:w-5">
+                        (count, i) => `<div class="flex w-3 flex-col items-center sm:w-5">
                           <div style="flex:${maxPerYear + 0.6 - count} 1 0%"></div>
                           <span class="mb-1 text-[9px] font-bold ${count ? 'text-slate-500' : 'text-slate-300'}">${count}</span>
                           <div class="w-full rounded-t transition-all duration-200" data-tip="TA ${academicLabel(row.year)} · ${TREND_LEVELS[i]}: ${count}" style="flex:${count} 1 0%;min-height:${

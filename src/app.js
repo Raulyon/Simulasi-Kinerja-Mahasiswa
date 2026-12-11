@@ -163,7 +163,7 @@ function shell(meta) {
             <h1 class="truncate font-display text-lg font-bold leading-tight text-slate-900">${meta.title}</h1>
           </div>
 
-          <div class="relative ml-auto w-full max-w-md">
+          <div class="relative ml-auto min-w-0 w-full max-w-md">
             <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">${icon(
               'search',
               'h-4 w-4',
@@ -176,6 +176,8 @@ function shell(meta) {
           <button type="button" data-action="add-achievement" class="hidden h-10 shrink-0 items-center gap-2 rounded-xl bg-[#096b9b] px-4 text-sm font-semibold text-white transition hover:bg-[#085c85] md:inline-flex">
             ${icon('plus', 'h-4 w-4')}<span>Tambah Prestasi</span>
           </button>
+
+          <button type="button" data-action="add-achievement" aria-label="Tambah prestasi" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#096b9b] text-white transition hover:bg-[#085c85] md:hidden">${icon('plus', 'h-5 w-5')}</button>
 
           <button type="button" data-action="logout" class="hidden h-10 shrink-0 items-center gap-2 rounded-xl bg-slate-100 px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-200 sm:inline-flex">Keluar</button>
 

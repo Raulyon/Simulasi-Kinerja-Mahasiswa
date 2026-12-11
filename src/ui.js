@@ -279,7 +279,29 @@ export function initChartHovers(root = document) {
     tip.style.left = x / k + 'px';
     tip.style.top = y / k + 'px';
   };
-  const hide = () => tip.classList.add('hidden');
+  const forceHide = () => tip.classList.add('hidden');
+  // Abaikan event mouse tiruan yang dikirim browser tepat setelah sentuhan.
+  const hide = () => { if (Date.now() - Number(tip.dataset.lastTouch || 0) > 700) forceHide(); };
+
+  // Perangkat sentuh (Android): ketuk elemen grafik untuk menampilkan tooltip,
+  // ketuk di tempat lain untuk menutupnya.
+  if (!tip.dataset.touchBound) {
+    tip.dataset.touchBound = '1';
+    let hideTimer;
+    document.addEventListener(
+      'touchstart',
+      (e) => {
+        const el = e.target.closest?.('[data-tip]');
+        clearTimeout(hideTimer);
+        tip.dataset.lastTouch = String(Date.now());
+        if (!el) { forceHide(); return; }
+        const t = e.touches[0];
+        show(el.getAttribute('data-tip') || '', { clientX: t.clientX, clientY: t.clientY - 28 });
+        hideTimer = setTimeout(forceHide, 2500);
+      },
+      { passive: true },
+    );
+  }
 
   root.querySelectorAll('.chart-hover-wrap').forEach((wrap) => {
     const segs = [...wrap.querySelectorAll('.chart-seg')];
