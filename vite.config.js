@@ -2,9 +2,9 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  // Use relative base so the build works on GitHub Pages (project sites) without
-  // needing to hardcode the repository name.
-  base: '/Simulasi-Kinerja-Mahasiswa/',
+  // Relative base: assets load correctly on a custom domain (root) AND on
+  // GitHub Pages project URLs (username.github.io/repo-name/).
+  base: './',
   plugins: [tailwindcss()],
   server: {
     open: true,
