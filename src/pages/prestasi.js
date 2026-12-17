@@ -1,4 +1,4 @@
-import { getAllAchievements, getAchievementsDetailed } from '../store';
+import { getAllAchievements, getAchievementsDetailed, getRole, ROLES } from '../store';
 import { LEVELS } from '../data';
 import { avatar, categoryBadge, escapeHtml, levelBadge, rankMedal } from '../ui';
 import { icon } from '../icons';
@@ -6,6 +6,9 @@ import { emptyState } from '../shared';
 
 export function pagePrestasi(params) {
   const page = document.getElementById('page');
+  const role = getRole();
+  const canSubmit = role === ROLES.MAHASISWA;
+  const canManage = role === ROLES.STAFF_TU;
   const years = [...new Set(getAllAchievements().map((a) => a.year))].sort((a, b) => b - a);
 
   page.innerHTML = `
@@ -18,28 +21,32 @@ export function pagePrestasi(params) {
             'h-4 w-4',
           )}</span>
           <input id="achSearch" type="search" autocomplete="off" placeholder="Cari judul prestasi, mahasiswa, bidang, atau penyelenggara…"
-            class="h-11 w-full rounded-xl bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-slate-100 focus:ring-2 focus:ring-indigo-100" />
+            class="h-11 w-full rounded-xl bg-slate-50 pl-10 pr-3 text-sm text-slate-700  transition placeholder:text-slate-400  focus:bg-slate-100  " />
         </div>
         <div class="grid grid-cols-2 gap-2 @2xl:flex @2xl:flex-wrap @2xl:items-center">
-          <select id="achCategory" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="achCategory" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Kategori</option>
             <option value="Akademik">Akademik</option>
             <option value="Non-Akademik">Non-Akademik</option>
           </select>
-          <select id="achLevel" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="achLevel" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Tingkat</option>
             ${LEVELS.map((l) => `<option value="${l}">${l}</option>`).join('')}
           </select>
-          <select id="achYear" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="achYear" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Tahun</option>
             ${years.map((y) => `<option value="${y}">${y}</option>`).join('')}
           </select>
           <button type="button" data-action="export-achievements" class="inline-flex h-11 items-center gap-2 rounded-xl bg-slate-100 px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-200">
             ${icon('download', 'h-4 w-4')} CSV
           </button>
-          <button type="button" data-action="add-achievement" class="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-600 px-3.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
-            ${icon('plus', 'h-4 w-4')} Tambah
-          </button>
+          ${
+            canSubmit
+              ? `<button type="button" data-action="add-achievement" class="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-600 px-3.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+            ${icon('plus', 'h-4 w-4')} Ajukan
+          </button>`
+              : ''
+          }
         </div>
       </div>
       <p id="achCount" class="mt-2.5 text-xs font-medium text-slate-500"></p>
@@ -95,7 +102,7 @@ export function pagePrestasi(params) {
             <div class="flex shrink-0 items-center">
               <button type="button" data-detail-ach="${a.id}" aria-label="Lihat detail prestasi" class="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-500 transition hover:bg-slate-200">${icon('eye', 'h-4 w-4')}</button>
               ${
-                a.custom
+                a.custom && canManage
                   ? `<button type="button" data-delete-ach="${a.id}" aria-label="Hapus prestasi" class="ml-1 grid h-10 w-10 place-items-center rounded-xl bg-rose-50 text-rose-500 transition hover:bg-rose-100">${icon('close', 'h-4 w-4')}</button>`
                   : ''
               }
@@ -123,7 +130,7 @@ export function pagePrestasi(params) {
       <div class="hidden @3xl:block">
         <table class="w-full border-collapse text-sm">
           <thead>
-            <tr class="border-b border-slate-100 bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
+            <tr class="  bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
               <th class="px-5 py-3 font-semibold">Prestasi</th>
               <th class="px-5 py-3 font-semibold">Mahasiswa</th>
               <th class="hidden px-4 py-3 font-semibold @5xl:table-cell">Kategori</th>
@@ -133,7 +140,7 @@ export function pagePrestasi(params) {
               <th class="px-4 py-3"></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class=" ">
             ${list
               .map(
                 (a) => `<tr class="transition hover:bg-slate-50/70">
@@ -176,7 +183,7 @@ export function pagePrestasi(params) {
                         'h-4 w-4',
                       )}</button>
                       ${
-                        a.custom
+                        a.custom && canManage
                           ? `<button type="button" data-delete-ach="${a.id}" class="rounded-lg p-1.5 text-slate-300 transition hover:bg-rose-50 hover:text-rose-500" title="Hapus prestasi">${icon(
                               'close',
                               'h-4 w-4',

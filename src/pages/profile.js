@@ -21,14 +21,14 @@ export function pageProfile() {
     <section class="overflow-hidden rounded-2xl bg-white">
       <div class="relative h-32 overflow-hidden bg-sky-500 @xl:h-40 @3xl:h-48 @6xl:h-56">
         ${profile.banner ? `<img src="${escapeHtml(profile.banner)}" alt="Banner profil" class="absolute inset-0 h-full w-full select-none object-cover object-center" draggable="false" />` : ''}
-        <button type="button" data-action="edit-profile" class="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg bg-black/30 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-black/45">
+        <button type="button" data-action="edit-profile" class="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg bg-black/30 px-3 py-1.5 text-xs font-semibold text-white  transition hover:bg-black/45">
           ${icon('camera', 'h-3.5 w-3.5')} Ubah Banner
         </button>
       </div>
       <div class="px-5 pb-6 @xl:px-6">
         <div class="-mt-12 flex flex-col gap-4 @xl:flex-row @xl:items-start @xl:justify-between">
           <div class="flex items-start gap-4">
-            <span class="relative z-10 grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full bg-sky-500 text-2xl font-bold text-white ring-4 ring-white">
+            <span class="relative z-10 grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full bg-sky-500 text-2xl font-bold text-white  ">
               ${profile.photo ? `<img src="${escapeHtml(profile.photo)}" alt="Foto profil" class="h-full w-full object-cover" />` : escapeHtml(initials)}
             </span>
             <div class="mt-14 min-w-0">
@@ -147,7 +147,7 @@ export function pageProfile() {
           const row = edu[lv.key] || {};
           const filled = Boolean(row.school);
           return `<div class="flex items-center gap-4 rounded-xl bg-slate-50 p-4">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg ${filled ? 'bg-[#1e3a8a] text-white' : 'bg-sky-50 text-sky-600'} text-xs font-extrabold">${lv.key}</span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg ${filled ? 'bg-indigo-600 text-white' : 'bg-sky-50 text-sky-600'} text-xs font-extrabold">${lv.key}</span>
             <div class="min-w-0">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${lv.label}</p>
               <p class="mt-1 truncate text-sm font-semibold ${filled ? 'text-slate-800' : 'text-slate-400'}">${filled ? escapeHtml(row.school) : 'Belum diisi'}</p>

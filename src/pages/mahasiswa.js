@@ -1,10 +1,11 @@
-﻿import { getAllStudents } from '../store';
+﻿import { getAllStudents, getRole, ROLES } from '../store';
 import { avatar, escapeHtml, progressBar, scoreTone } from '../ui';
 import { icon } from '../icons';
 import { emptyState, hasLevel } from '../shared';
 
 export function pageMahasiswa(params) {
   const page = document.getElementById('page');
+  const canManage = getRole() === ROLES.STAFF_TU;
   const allStudents = getAllStudents();
   const angkatanOptions = [...new Set(allStudents.map((s) => s.angkatan))].sort();
 
@@ -18,33 +19,37 @@ export function pageMahasiswa(params) {
             'h-4 w-4',
           )}</span>
           <input id="studentSearch" type="search" autocomplete="off" placeholder="Cari nama, NIM, keahlian, atau judul prestasi."
-            class="h-11 w-full rounded-xl bg-slate-50 pl-10 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-slate-100 focus:ring-2 focus:ring-indigo-100" />
+            class="h-11 w-full rounded-xl bg-slate-50 pl-10 pr-3 text-sm text-slate-700  transition placeholder:text-slate-400  focus:bg-slate-100  " />
         </div>
         <div class="grid grid-cols-2 gap-2 @2xl:flex @2xl:flex-wrap @2xl:items-center">
-          <select id="filterAngkatan" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="filterAngkatan" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Angkatan</option>
             ${angkatanOptions.map((y) => `<option value="${y}">Angkatan ${y}</option>`).join('')}
           </select>
-          <select id="filterStatus" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="filterStatus" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Status</option>
             <option value="Aktif">Aktif</option>
             <option value="Cuti">Cuti</option>
             <option value="Lulus">Lulus</option>
           </select>
-          <select id="filterTingkat" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="filterTingkat" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="">Semua Tingkat</option>
             <option value="Nasional">Nasional+</option>
             <option value="Internasional">Internasional</option>
           </select>
-          <select id="sortBy" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100">
+          <select id="sortBy" class="h-11 rounded-xl bg-slate-100 px-3 text-sm font-medium text-slate-600    ">
             <option value="overall">Urut: Skor Kinerja</option>
             <option value="ipk">Urut: IPK</option>
             <option value="prestasi">Urut: Jumlah Prestasi</option>
             <option value="nama">Urut: Nama (A-Z)</option>
           </select>
-          <button type="button" data-action="add-student" class="col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+          ${
+            canManage
+              ? `<button type="button" data-action="add-student" class="col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
             ${icon('plus', 'h-4 w-4')} Tambah Mahasiswa
-          </button>
+          </button>`
+              : ''
+          }
         </div>
       </div>
       <div class="mt-2.5 flex items-center justify-between">
@@ -152,7 +157,7 @@ export function pageMahasiswa(params) {
       <div class="hidden @3xl:block">
         <table class="w-full border-collapse text-sm">
           <thead>
-            <tr class="border-b border-slate-100 bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
+            <tr class="  bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
               <th class="px-5 py-3 font-semibold">Mahasiswa</th>
               <th class="px-5 py-3 font-semibold">Angkatan</th>
               <th class="px-5 py-3 text-center font-semibold">IPK</th>
@@ -163,7 +168,7 @@ export function pageMahasiswa(params) {
               <th class="px-5 py-3"></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class=" ">
             ${list
               .map((s) => {
                 const tone = scoreTone(s.metrics.overallScore);
@@ -187,13 +192,13 @@ export function pageMahasiswa(params) {
                   <td class="hidden px-4 py-3 @5xl:table-cell">
                     <div class="flex items-center gap-2">
                       <span class="w-7 text-xs font-bold text-indigo-600">${s.metrics.academicScore}</span>
-                      <div class="w-16">${progressBar(s.metrics.academicScore, 'bg-indigo-400', 'h-1.5')}</div>
+                      <div class="w-16">${progressBar(s.metrics.academicScore, 'bg-chart-sky', 'h-1.5')}</div>
                     </div>
                   </td>
                   <td class="hidden px-4 py-3 @5xl:table-cell">
                     <div class="flex items-center gap-2">
                       <span class="w-7 text-xs font-bold text-rose-500">${s.metrics.nonAcademicScore}</span>
-                      <div class="w-16">${progressBar(s.metrics.nonAcademicScore, 'bg-rose-400', 'h-1.5')}</div>
+                      <div class="w-16">${progressBar(s.metrics.nonAcademicScore, 'bg-chart-orange', 'h-1.5')}</div>
                     </div>
                   </td>
                   <td class="px-4 py-3">

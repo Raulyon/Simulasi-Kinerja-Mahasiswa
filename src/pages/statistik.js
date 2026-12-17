@@ -29,7 +29,7 @@ export function pageStatistik() {
       </div>
     </div>
 
-    <section class="grid grid-cols-2 gap-3 @xl:gap-3.5 @3xl:grid-cols-4">
+    <section class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 @xl:gap-3.5">
       ${[
         { label: 'Total Prestasi', value: stats.totalAchievements, sub: `${stats.nationalPlus} nasional+` },
         { label: 'Mahasiswa Berprestasi', value: stats.outstanding, sub: `dari ${stats.totalStudents} mahasiswa` },
@@ -75,18 +75,18 @@ export function pageStatistik() {
         <div class="mt-5 space-y-5">
           <div>
             <div class="flex items-center justify-between text-sm font-semibold">
-              <span class="inline-flex items-center gap-2 text-slate-700"><span class="h-2.5 w-2.5 rounded-full bg-indigo-500"></span>Akademik</span>
+              <span class="inline-flex items-center gap-2 text-slate-700"><span class="h-2.5 w-2.5 rounded-full bg-chart-sky"></span>Akademik</span>
               <span class="text-slate-800">${akademik}</span>
             </div>
-            <div class="mt-1.5">${progressBar((akademik / totalCat) * 100, 'bg-indigo-500', 'h-3')}</div>
+            <div class="mt-1.5">${progressBar((akademik / totalCat) * 100, 'bg-chart-sky', 'h-3')}</div>
             <p class="mt-1 text-[11px] text-slate-400">${Math.round((akademik / totalCat) * 100)}% dari total prestasi</p>
           </div>
           <div>
             <div class="flex items-center justify-between text-sm font-semibold">
-              <span class="inline-flex items-center gap-2 text-slate-700"><span class="h-2.5 w-2.5 rounded-full bg-[#1e3a8a]"></span>Non-Akademik</span>
+              <span class="inline-flex items-center gap-2 text-slate-700"><span class="h-2.5 w-2.5 rounded-full bg-chart-orange"></span>Non-Akademik</span>
               <span class="text-slate-800">${nonAkademik}</span>
             </div>
-            <div class="mt-1.5">${progressBar((nonAkademik / totalCat) * 100, 'bg-rose-500', 'h-3')}</div>
+            <div class="mt-1.5">${progressBar((nonAkademik / totalCat) * 100, 'bg-chart-orange', 'h-3')}</div>
             <p class="mt-1 text-[11px] text-slate-400">${Math.round((nonAkademik / totalCat) * 100)}% dari total prestasi</p>
           </div>
           <div class="rounded-xl bg-slate-50 p-3 text-center">
@@ -163,7 +163,7 @@ export function pageStatistik() {
 
     <section class="card @container overflow-hidden">
       <div class="p-5 pb-3">${sectionTitle('Peringkat Kinerja Mahasiswa', '10 mahasiswa dengan skor kinerja tertinggi')}</div>
-      <div class="grid gap-3 border-t border-slate-100 p-3 @xl:grid-cols-2 @2xl:hidden">
+      <div class="grid gap-3   p-3 @xl:grid-cols-2 @2xl:hidden">
         ${students
           .slice(0, 10)
           .map(
@@ -193,7 +193,7 @@ export function pageStatistik() {
       <div class="hidden @2xl:block">
         <table class="w-full text-sm">
           <thead>
-            <tr class="border-y border-slate-100 bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
+            <tr class="  bg-slate-50/80 text-left text-[11px] uppercase tracking-wider text-slate-500">
               <th class="px-5 py-2.5 font-semibold">#</th>
               <th class="px-5 py-2.5 font-semibold">Mahasiswa</th>
               <th class="px-4 py-2.5 text-center font-semibold">IPK</th>
@@ -203,7 +203,7 @@ export function pageStatistik() {
               <th class="px-5 py-2.5 text-center font-semibold">Prestasi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class=" ">
             ${students
               .slice(0, 10)
               .map(

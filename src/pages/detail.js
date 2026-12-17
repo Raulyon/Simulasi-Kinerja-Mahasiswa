@@ -1,4 +1,4 @@
-import { getAllStudents, getStudentByNim } from '../store';
+import { getAllStudents, getStudentByNim, getRole, getCurrentStudent, ROLES } from '../store';
 import {
   COLORS,
   avatar,
@@ -27,6 +27,9 @@ export function pageStudentDetail(nim) {
   const bestIps = Math.max(...ips);
   const achievements = student.achievements;
   const totalStudents = getAllStudents().length;
+  const role = getRole();
+  const currentStudent = getCurrentStudent();
+  const canSubmit = role === ROLES.MAHASISWA && currentStudent?.id === student.id;
 
   page.innerHTML = `
   <div class="space-y-4">
@@ -39,7 +42,7 @@ export function pageStudentDetail(nim) {
       <div class="px-5 pb-6 @xl:px-6">
         <div class="-mt-12 flex flex-col gap-4 @xl:flex-row @xl:items-start @xl:justify-between">
           <div class="flex items-start gap-4">
-            <div class="rounded-full ring-4 ring-white">${avatar(student, 'xl')}</div>
+            <div class="rounded-full  ">${avatar(student, 'xl')}</div>
             <div class="mt-14 min-w-0">
               <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <h1 class="font-display text-2xl font-extrabold text-slate-900">${escapeHtml(student.name)}</h1>
@@ -52,9 +55,13 @@ export function pageStudentDetail(nim) {
             <button type="button" data-action="print" class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200">
               ${icon('download', 'h-4 w-4')} Cetak Profil
             </button>
-            <button type="button" data-action="add-achievement" data-student="${student.id}" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700">
-              ${icon('plus', 'h-4 w-4')} Tambah Prestasi
-            </button>
+            ${
+              canSubmit
+                ? `<button type="button" data-action="add-achievement" data-student="${student.id}" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700">
+              ${icon('plus', 'h-4 w-4')} Ajukan Prestasi
+            </button>`
+                : ''
+            }
           </div>
         </div>
 
@@ -70,7 +77,7 @@ export function pageStudentDetail(nim) {
           )}</span>
         </div>
 
-        <div class="mt-5 grid gap-x-4 gap-y-5 border-t border-slate-100 pt-5 @xl:grid-cols-2 @6xl:grid-cols-4">
+        <div class="mt-5 grid gap-x-4 gap-y-5   pt-5 @xl:grid-cols-2 @6xl:grid-cols-4">
           <div class="flex items-center gap-3">
             ${ringChart(m.overallScore, ringColor(m.overallScore), 84, 8)}
             <div>
@@ -155,7 +162,7 @@ export function pageStudentDetail(nim) {
                   <th class="px-3 py-2 text-center font-semibold">IPS</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100">
+              <tbody class=" ">
                 ${student.academic
                   .map(
                     (r) => `<tr>
@@ -192,7 +199,7 @@ export function pageStudentDetail(nim) {
               <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
                 <span>Skor Akademik</span><span class="text-indigo-600">${m.academicScore}/100</span>
               </div>
-              <div class="mt-1.5">${progressBar(m.academicScore, 'bg-indigo-500')}</div>
+              <div class="mt-1.5">${progressBar(m.academicScore, 'bg-chart-sky')}</div>
               <p class="mt-1 text-[11px] text-slate-400">85% dari IPK (${student.ipk.toFixed(
                 2,
               )}) + bonus capaian akademik.</p>
@@ -201,7 +208,7 @@ export function pageStudentDetail(nim) {
               <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
                 <span>Skor Non-Akademik</span><span class="text-rose-500">${m.nonAcademicScore}/100</span>
               </div>
-              <div class="mt-1.5">${progressBar(m.nonAcademicScore, 'bg-rose-500')}</div>
+              <div class="mt-1.5">${progressBar(m.nonAcademicScore, 'bg-chart-orange')}</div>
               <p class="mt-1 text-[11px] text-slate-400">Akumulasi poin prestasi non-akademik berbobot tingkat.</p>
             </div>
             <div class="rounded-xl bg-slate-50 p-3">
@@ -261,14 +268,14 @@ export function pageStudentDetail(nim) {
   const renderList = (cat) => {
     const filtered = cat === 'all' ? achievements : achievements.filter((a) => a.category === cat);
     if (!filtered.length) {
-      listEl.innerHTML = `<div class="rounded-xl border px-4 py-8 text-center text-xs text-slate-400 bg-slate-50">Belum ada prestasi pada kategori ini.</div>`;
+      listEl.innerHTML = `<div class="rounded-xl  px-4 py-8 text-center text-xs text-slate-400 bg-slate-50">Belum ada prestasi pada kategori ini.</div>`;
       return;
     }
     listEl.innerHTML = filtered
       .slice()
       .sort((a, b) => b.year - a.year || levelIndex(a.level) - levelIndex(b.level))
       .map(
-        (a) => `            <div class="flex gap-3 rounded-xl p-3 transition hover:border-indigo-200 hover:bg-indigo-50/30">
+        (a) => `            <div class="flex gap-3 rounded-xl p-3 transition  hover:bg-indigo-50/30">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-50">${rankMedal(
             a.rank,
           )}</span>
@@ -283,7 +290,7 @@ export function pageStudentDetail(nim) {
                   'h-3.5 w-3.5',
                 )}</button>
                 ${
-                  a.custom
+                  a.custom && role === ROLES.STAFF_TU
                     ? `<button type="button" data-delete-ach="${a.id}" title="Hapus" class="rounded-md p-1 text-slate-300 transition hover:bg-rose-50 hover:text-rose-500">${icon(
                         'close',
                         'h-3.5 w-3.5',

@@ -1,4 +1,5 @@
-import { login, registerUser } from '../store';
+import { login, DEMO_USERS, ROLE_LABELS } from '../store';
+import { escapeHtml } from '../ui';
 import { icon } from '../icons';
 
 export function pageLogin() {
@@ -43,13 +44,8 @@ export function pageLogin() {
             </div>
 
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-sky-600">Selamat datang</p>
-            <h2 id="authTitle" class="mt-2 font-display text-3xl font-extrabold text-slate-900">Masuk ke akun Anda</h2>
-            <p id="authSubtitle" class="mt-1.5 text-base text-slate-500">Gunakan akun dosen/staf untuk melanjutkan.</p>
-
-            <div class="mt-8 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1.5">
-              <button type="button" id="tabLogin" class="rounded-lg bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm">Masuk</button>
-              <button type="button" id="tabRegister" class="rounded-lg px-3 py-2.5 text-base font-semibold text-slate-500 hover:text-slate-700">Buat Akun</button>
-            </div>
+            <h2 class="mt-2 font-display text-3xl font-extrabold text-slate-900">Masuk ke akun Anda</h2>
+            <p class="mt-1.5 text-base text-slate-500">Gunakan akun yang diberikan oleh Staf TU program studi.</p>
 
             <form id="loginForm" class="mt-8 space-y-5">
               <label class="block">
@@ -68,36 +64,19 @@ export function pageLogin() {
               </button>
             </form>
 
-            <form id="registerForm" class="mt-8 hidden space-y-5">
-              <label class="block">
-                <span class="mb-2 block text-sm font-semibold text-slate-600">Nama Lengkap</span>
-                <input name="name" required maxlength="60" placeholder="Nama dosen/staf"
-                  class="h-13 w-full rounded-xl bg-slate-100 px-4 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
-              </label>
-              <label class="block">
-                <span class="mb-2 block text-sm font-semibold text-slate-600">Username</span>
-                <input name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="Buat username"
-                  class="h-13 w-full rounded-xl bg-slate-100 px-4 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
-              </label>
-              <label class="block">
-                <span class="mb-2 block text-sm font-semibold text-slate-600">Password</span>
-                <input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter"
-                  class="h-13 w-full rounded-xl bg-slate-100 px-4 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
-              </label>
-              <label class="block">
-                <span class="mb-2 block text-sm font-semibold text-slate-600">Konfirmasi Password</span>
-                <input name="confirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Ulangi password"
-                  class="h-13 w-full rounded-xl bg-slate-100 px-4 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
-              </label>
-              <p id="registerError" class="hidden rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-600"></p>
-              <button type="submit" class="inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 text-base font-semibold text-white transition hover:bg-sky-600">
-                Buat Akun
-              </button>
-            </form>
+            <div class="mt-6 flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-700">
+              ${icon('users', 'h-4 w-4 shrink-0')}
+              <span>Belum punya akun? Akun dibuat langsung oleh Staf TU. Hubungi Staf TU program studi untuk mendapatkan akses.</span>
+            </div>
 
-            <div class="mt-6 rounded-xl bg-slate-50 px-5 py-4">
-              <p class="text-sm font-semibold text-slate-600">Akun demo</p>
-              <p class="mt-1 text-sm text-slate-500">Username: <span class="font-semibold text-slate-700">admin</span> &nbsp;|&nbsp; Password: <span class="font-semibold text-slate-700">admin123</span></p>
+            <div class="mt-4 rounded-xl bg-slate-50 px-5 py-4">
+              <p class="text-sm font-semibold text-slate-600">Akun demo per peran</p>
+              <div class="mt-2 grid gap-1.5 text-sm text-slate-500">
+                ${DEMO_USERS.map(
+                  (u) =>
+                    `<p class="flex items-center justify-between gap-2"><span>${ROLE_LABELS[u.role]}</span><span class="font-semibold text-slate-700">${escapeHtml(u.username)} / ${escapeHtml(u.password)}</span></p>`,
+                ).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -105,29 +84,8 @@ export function pageLogin() {
     </div>
   </div>`;
 
-  const tabLogin = document.getElementById('tabLogin');
-  const tabRegister = document.getElementById('tabRegister');
   const loginForm = document.getElementById('loginForm');
-  const registerForm = document.getElementById('registerForm');
   const loginError = document.getElementById('loginError');
-  const registerError = document.getElementById('registerError');
-  const title = document.getElementById('authTitle');
-  const subtitle = document.getElementById('authSubtitle');
-
-  function showTab(tab) {
-    const isLogin = tab === 'login';
-    loginForm.classList.toggle('hidden', !isLogin);
-    registerForm.classList.toggle('hidden', isLogin);
-    tabLogin.className = `rounded-lg px-3 py-2.5 text-base font-semibold ${isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`;
-    tabRegister.className = `rounded-lg px-3 py-2.5 text-base font-semibold ${!isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`;
-    title.textContent = isLogin ? 'Masuk ke akun Anda' : 'Buat akun baru';
-    subtitle.textContent = isLogin ? 'Gunakan akun dosen/staf untuk melanjutkan.' : 'Daftarkan akun untuk mengelola SIMPRESI.';
-    loginError.classList.add('hidden');
-    registerError.classList.add('hidden');
-  }
-
-  tabLogin.addEventListener('click', () => showTab('login'));
-  tabRegister.addEventListener('click', () => showTab('register'));
 
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -136,23 +94,6 @@ export function pageLogin() {
     if (!result.ok) {
       loginError.textContent = result.message;
       loginError.classList.remove('hidden');
-      return;
-    }
-    location.hash = '#/dashboard';
-  });
-
-  registerForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(registerForm).entries());
-    if (data.password !== data.confirm) {
-      registerError.textContent = 'Konfirmasi password tidak sama.';
-      registerError.classList.remove('hidden');
-      return;
-    }
-    const result = registerUser(data);
-    if (!result.ok) {
-      registerError.textContent = result.message;
-      registerError.classList.remove('hidden');
       return;
     }
     location.hash = '#/dashboard';
